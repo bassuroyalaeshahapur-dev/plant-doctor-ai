@@ -1,0 +1,355 @@
+/* Futuristic Dark-Emerald Holographic Agri-Tech Login Page */
+
+.holo-page-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-color: #06110c;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 24% 48%, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 78% 24%, rgba(74, 222, 128, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 72% 85%, rgba(22, 101, 52, 0.22) 0%, transparent 70%),
+    linear-gradient(155deg, #06110c 0%, #071710 52%, #091d14 100%);
+}
+
+/* CSS 3D Perspective Neon-Green Floor Grid fading into darkness */
+.holo-floor-perspective {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 48%;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 440px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 14%, rgba(0, 0, 0, 0.42) 56%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 14%, rgba(0, 0, 0, 0.42) 56%, transparent 100%);
+}
+
+.holo-floor-grid {
+  width: 100%;
+  height: 170%;
+  transform: rotateX(67deg) translateY(-10%);
+  transform-origin: center bottom;
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.30) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.28) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 75% 88% at 50% 82%, rgba(0, 0, 0, 1) 30%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 88% at 50% 82%, rgba(0, 0, 0, 1) 30%, transparent 92%);
+}
+
+/* Faint Translucent AI Log Snippets Behind Scanner */
+.holo-code-bg {
+  color: rgba(110, 231, 183, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Holographic Upward Volumetric Light Beam */
+.holo-volumetric-beam {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 68%;
+  height: 76%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(74, 222, 128, 0.28) 0%,
+    rgba(52, 211, 153, 0.14) 38%,
+    rgba(16, 185, 129, 0.04) 72%,
+    transparent 100%
+  );
+  clip-path: polygon(22% 100%, 78% 100%, 96% 0%, 4% 0%);
+  filter: blur(8px);
+}
+
+/* Floating Animated 3D Low-Poly Leaf */
+.holo-leaf-float {
+  will-change: transform;
+  animation: holo-levitate 5.2s ease-in-out infinite;
+}
+
+/* Stacked Elliptical Scan Rings Wave */
+.holo-scan-ring {
+  transform-origin: center;
+  animation: holo-ring-pulse 3.6s ease-in-out infinite;
+}
+
+/* Rotating outer dashed pedestal tick ring */
+.holo-pedestal-ticks {
+  transform-origin: center;
+  animation: holo-spin-slow 28s linear infinite;
+}
+
+/* Frosted "38 Classes" Pill Badge */
+.holo-pill-badge {
+  background: rgba(7, 28, 19, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(74, 222, 128, 0.42);
+  box-shadow:
+    0 0 18px rgba(74, 222, 128, 0.22),
+    inset 0 1px 0 rgba(220, 252, 231, 0.14);
+  color: #ecfdf5;
+}
+
+/* HUD Telemetry Panel */
+.holo-telemetry {
+  color: #a7f3d0;
+  text-shadow: 0 0 10px rgba(52, 211, 153, 0.4);
+}
+
+/* Dark Glassmorphic Login Card */
+.holo-glass-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(12, 33, 24, 0.82) 0%,
+    rgba(7, 21, 15, 0.88) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(74, 222, 128, 0.25);
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.78),
+    0 0 42px -12px rgba(52, 211, 153, 0.22),
+    inset 0 1px 0 rgba(220, 252, 231, 0.12);
+}
+
+.holo-glass-card::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(74, 222, 128, 0.8) 50%, transparent 100%);
+  box-shadow: 0 0 16px 2px rgba(74, 222, 128, 0.45);
+  pointer-events: none;
+}
+
+/* Glowing Icon Badge */
+.holo-brand-badge {
+  background: linear-gradient(145deg, rgba(22, 101, 52, 0.9) 0%, rgba(16, 185, 129, 0.38) 100%);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  box-shadow:
+    0 0 22px rgba(74, 222, 128, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Explicit typography overrides against unlayered h1/h2/p in src/index.css */
+.holo-brand-text {
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.holo-brand-ai {
+  color: #4ade80;
+}
+
+.holo-card-title {
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.holo-card-subtitle {
+  color: #93aca0;
+}
+
+.holo-label {
+  color: #86efac;
+}
+
+/* Dark Recessed Input Boxes with Neon-Emerald Focus Border */
+.holo-input {
+  width: 100%;
+  background-color: rgba(4, 14, 10, 0.85);
+  color: #ecfdf5;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.holo-input::placeholder {
+  color: #5b7569;
+}
+
+.holo-input:hover {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.holo-input:focus {
+  outline: none;
+  background-color: rgba(5, 19, 13, 0.95);
+  border-color: #34d399;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 0 3px rgba(52, 211, 153, 0.18),
+    0 0 18px -2px rgba(52, 211, 153, 0.42);
+}
+
+.holo-input:-webkit-autofill,
+.holo-input:-webkit-autofill:hover,
+.holo-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #05130d inset;
+  -webkit-text-fill-color: #ecfdf5;
+  caret-color: #ecfdf5;
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+.holo-input--error {
+  border-color: #f87171;
+}
+
+.holo-input--error:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.22);
+}
+
+/* Custom Glowing Green Checkbox */
+.holo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.28rem;
+  border: 1.5px solid rgba(74, 222, 128, 0.55);
+  background-color: rgba(4, 14, 10, 0.85);
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.holo-checkbox::before {
+  content: '';
+  width: 0.58rem;
+  height: 0.58rem;
+  transform: scale(0);
+  transition: transform 140ms ease;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  background-color: #052e16;
+}
+
+.holo-checkbox:checked {
+  background-color: #4ade80;
+  border-color: #4ade80;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+}
+
+.holo-checkbox:checked::before {
+  transform: scale(1);
+}
+
+/* Luminous Horizontal Emerald Gradient Primary Button */
+.holo-primary-btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #166534 0%, #22c55e 28%, #6ee7b7 50%, #22c55e 72%, #166534 100%);
+  color: #052e16;
+  font-weight: 800;
+  box-shadow:
+    0 0 28px -4px rgba(74, 222, 128, 0.55),
+    0 10px 24px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 160ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.holo-primary-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 36px -2px rgba(74, 222, 128, 0.75),
+    0 14px 28px -10px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.holo-primary-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Outlined Continue as Guest Button */
+.holo-guest-btn {
+  background-color: rgba(6, 22, 15, 0.5);
+  color: #4ade80;
+  border: 1.5px solid rgba(74, 222, 128, 0.65);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 150ms ease;
+}
+
+.holo-guest-btn:hover:not(:disabled) {
+  background-color: rgba(22, 101, 52, 0.3);
+  border-color: #6ee7b7;
+  box-shadow: 0 0 20px -4px rgba(74, 222, 128, 0.42);
+}
+
+.holo-guest-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.holo-footer-text {
+  color: #93aca0;
+}
+
+/* Animations */
+@keyframes holo-levitate {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes holo-ring-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes holo-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holo-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.holo-card-enter {
+  animation: holo-card-enter 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-leaf-float,
+  .holo-scan-ring,
+  .holo-pedestal-ticks,
+  .holo-card-enter {
+    animation: none !important;
+  }
+}

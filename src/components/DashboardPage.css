@@ -1,0 +1,192 @@
+/* Dark-Olive Glassmorphic Agri-Tech Dashboard over Full-Bleed Aerial Farmland */
+
+.olive-dash-root {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  color: #ffffff;
+  background-color: #0b140a;
+}
+
+/* Fixed Full-Bleed Aerial Backdrop + Vignette (smooth on mobile & Capacitor WebView) */
+.olive-backdrop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at center, rgba(22, 42, 18, 0.4) 0%, #091208 100%),
+    linear-gradient(160deg, #10200f 0%, #091308 100%);
+}
+
+.olive-backdrop-img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  background-image: url('/images/aerial-farmland.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), filter 360ms ease;
+  will-change: transform;
+}
+
+.olive-backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 64% 48% at 50% 30%, rgba(12, 22, 11, 0.08) 0%, rgba(8, 16, 8, 0.62) 72%, rgba(6, 12, 6, 0.86) 100%),
+    linear-gradient(180deg, rgba(8, 16, 7, 0.56) 0%, rgba(8, 16, 7, 0.14) 28%, rgba(8, 16, 7, 0.24) 62%, rgba(6, 12, 6, 0.82) 100%);
+}
+
+/* Core Dark-Olive Glass Card Surface */
+.olive-glass {
+  background: rgba(16, 26, 15, 0.58);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 18px 44px -16px rgba(0, 0, 0, 0.62);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.olive-glass-hover:hover {
+  border-color: rgba(163, 230, 53, 0.32);
+  background: rgba(18, 30, 17, 0.66);
+}
+
+.olive-glass-inset {
+  background: rgba(8, 15, 8, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.875rem;
+}
+
+.olive-glass-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Explicit overrides against unlayered h1/h2/h3/p in src/index.css */
+.olive-heading {
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.olive-label {
+  color: #a8b5a8;
+}
+
+.olive-text-shadow {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.68);
+}
+
+/* Glowing Lime-Green Quick-Action CTA */
+.olive-lime-cta {
+  background: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
+  color: #102008;
+  box-shadow:
+    0 0 20px rgba(163, 230, 53, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 150ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.olive-lime-cta:hover {
+  transform: translateY(-1px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 28px rgba(163, 230, 53, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.olive-lime-cta:active {
+  transform: scale(0.95);
+}
+
+/* Floating Lime-Green Logo Emblem */
+.olive-logo-glow {
+  background: rgba(163, 230, 53, 0.16);
+  border: 1px solid rgba(163, 230, 53, 0.45);
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.3);
+}
+
+/* Floating Circular NPK Nutrient Bubbles */
+.olive-npk-bubble {
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.22) 0%, rgba(16, 28, 15, 0.55) 72%);
+  border: 1px solid rgba(163, 230, 53, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  animation: npk-bob 4.8s ease-in-out infinite;
+}
+
+@keyframes npk-bob {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* Select dropdown dark theme polish */
+.olive-select {
+  background-color: rgba(10, 18, 9, 0.72);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.olive-select option {
+  background-color: #101a0f;
+  color: #ffffff;
+}
+
+/* Clean thin horizontal scrollbars on tab strips */
+.olive-scroll-strip {
+  scrollbar-width: none;
+}
+
+.olive-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sleek dark-emerald custom scrollbar for Daily Tasks list */
+.olive-tasks-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(163, 230, 53, 0.25) transparent;
+}
+
+.olive-tasks-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.olive-tasks-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.olive-tasks-scroll::-webkit-scrollbar-thumb {
+  background: rgba(163, 230, 53, 0.25);
+  border-radius: 9999px;
+}
+
+.olive-tasks-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 230, 53, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .olive-npk-bubble {
+    animation: none !important;
+  }
+}

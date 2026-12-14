@@ -1,0 +1,142 @@
+[
+  {
+    "id": "kolar",
+    "name": {
+      "en": "Kolar",
+      "kn": "ಕೋಲಾರ",
+      "hi": "कोलार"
+    },
+    "region": {
+      "en": "Eastern Dry Zone • Karnataka",
+      "kn": "ಪೂರ್ವ ಒಣ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "पूर्वी शुष्क क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Tomato", "Potato", "Bell Pepper", "Grape"]
+  },
+  {
+    "id": "chikkaballapura",
+    "name": {
+      "en": "Chikkaballapura",
+      "kn": "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+      "hi": "चिक्कबल्लापुर"
+    },
+    "region": {
+      "en": "Eastern Dry Zone • Karnataka",
+      "kn": "ಪೂರ್ವ ಒಣ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "पूर्वी शुष्क क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Grape", "Tomato", "Potato", "Corn"]
+  },
+  {
+    "id": "bengaluru_rural",
+    "name": {
+      "en": "Bengaluru Rural",
+      "kn": "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+      "hi": "बेंगलुरु ग्रामीण"
+    },
+    "region": {
+      "en": "Central Agri Belt • Karnataka",
+      "kn": "ಮಧ್ಯ ಕೃಷಿ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "मध्य कृषि क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Tomato", "Grape", "Bell Pepper", "Strawberry"]
+  },
+  {
+    "id": "hassan",
+    "name": {
+      "en": "Hassan",
+      "kn": "ಹಾಸನ",
+      "hi": "हासन"
+    },
+    "region": {
+      "en": "Southern Transition Zone • Karnataka",
+      "kn": "ದಕ್ಷಿಣ ಪರಿವರ್ತನಾ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "दक्षिणी संक्रमण क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Potato", "Corn", "Squash", "Bell Pepper"]
+  },
+  {
+    "id": "mandya",
+    "name": {
+      "en": "Mandya",
+      "kn": "ಮಂಡ್ಯ",
+      "hi": "मंड्या"
+    },
+    "region": {
+      "en": "Cauvery Basin • Karnataka",
+      "kn": "ಕಾವೇರಿ ಕಣಿವೆ • ಕರ್ನಾಟಕ",
+      "hi": "कावेरी बेसिन • कर्नाटक"
+    },
+    "nativeCrops": ["Corn", "Tomato", "Squash", "Soybean"]
+  },
+  {
+    "id": "mysuru",
+    "name": {
+      "en": "Mysuru",
+      "kn": "ಮೈಸೂರು",
+      "hi": "मैसूर"
+    },
+    "region": {
+      "en": "Southern Dry Zone • Karnataka",
+      "kn": "ದಕ್ಷಿಣ ಒಣ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "दक्षिणी शुष्क क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Tomato", "Bell Pepper", "Squash", "Corn"]
+  },
+  {
+    "id": "belagavi",
+    "name": {
+      "en": "Belagavi",
+      "kn": "ಬೆಳಗಾವಿ",
+      "hi": "बेलगावी"
+    },
+    "region": {
+      "en": "Northern Transition Zone • Karnataka",
+      "kn": "ಉತ್ತರ ಪರಿವರ್ತನಾ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "उत्तरी संक्रमण क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Potato", "Grape", "Soybean", "Corn"]
+  },
+  {
+    "id": "vijayapura",
+    "name": {
+      "en": "Vijayapura",
+      "kn": "ವಿಜಯಪುರ",
+      "hi": "विजयपुर"
+    },
+    "region": {
+      "en": "Northern Dry Zone • Karnataka",
+      "kn": "ಉತ್ತರ ಒಣ ವಲಯ • ಕರ್ನಾಟಕ",
+      "hi": "उत्तरी शुष्क क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Grape", "Orange", "Corn", "Soybean"]
+  },
+  {
+    "id": "shivamogga",
+    "name": {
+      "en": "Shivamogga",
+      "kn": "ಶಿವಮೊಗ್ಗ",
+      "hi": "शिमोगा"
+    },
+    "region": {
+      "en": "Malnad Foothills • Karnataka",
+      "kn": "ಮಲೆನಾಡು ಪ್ರದೇಶ • ಕರ್ನಾಟಕ",
+      "hi": "मलनाड क्षेत्र • कर्नाटक"
+    },
+    "nativeCrops": ["Corn", "Orange", "Squash", "Bell Pepper"]
+  },
+  {
+    "id": "dharwad",
+    "name": {
+      "en": "Dharwad",
+      "kn": "ಧಾರವಾಡ",
+      "hi": "धारवाड़"
+    },
+    "region": {
+      "en": "Northern Plateau • Karnataka",
+      "kn": "ಉತ್ತರ ಪ್ರಸ್ಥಭೂಮಿ • ಕರ್ನಾಟಕ",
+      "hi": "उत्तरी पठार • कर्नाटक"
+    },
+    "nativeCrops": ["Soybean", "Corn", "Potato", "Tomato"]
+  }
+]

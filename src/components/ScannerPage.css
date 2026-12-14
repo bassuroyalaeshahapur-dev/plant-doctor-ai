@@ -1,0 +1,343 @@
+/* AI Leaf Scanner — Golden-Hour Farmland Backdrop & Holographic Glass UI */
+
+.scanner-page-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  color: #ecfdf5;
+}
+
+/* Full-viewport fixed sunlit farmland background (safe-area & WebView friendly) */
+.scanner-backdrop-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #081c14;
+}
+
+.scanner-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/scanner-farmland.jpeg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+/* Balanced atmospheric readability overlay:
+   soft dark forest-navy tint at top header, clear vibrant center, warm-dark bottom vignette */
+.scanner-backdrop-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 28, 20, 0.48) 0%,
+      rgba(8, 28, 20, 0.16) 24%,
+      rgba(12, 26, 16, 0.04) 48%,
+      rgba(10, 22, 14, 0.28) 76%,
+      rgba(10, 22, 14, 0.52) 100%
+    ),
+    radial-gradient(
+      ellipse 88% 68% at 50% 48%,
+      transparent 38%,
+      rgba(6, 16, 10, 0.34) 100%
+    );
+}
+
+/* Frosted-Glass Top Navigation Header */
+.scanner-glass-header {
+  background: rgba(12, 42, 24, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(134, 239, 172, 0.22);
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(220, 252, 231, 0.12);
+}
+
+.scanner-logo-badge {
+  background: linear-gradient(145deg, rgba(22, 101, 52, 0.9) 0%, rgba(34, 197, 94, 0.34) 100%);
+  border: 1px solid rgba(134, 239, 172, 0.48);
+  box-shadow:
+    0 0 20px rgba(74, 222, 128, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* Explicit typography overrides against unlayered h1/h2/p in src/index.css */
+.scanner-brand-title {
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.scanner-state-title {
+  color: #ffffff;
+}
+
+.scanner-state-text {
+  color: #dcfce7;
+  line-height: 1.5;
+}
+
+.scanner-caption-text {
+  color: #dcfce7;
+  line-height: 1.35;
+}
+
+.scanner-footer-text {
+  color: rgba(220, 252, 231, 0.75);
+  line-height: 1.4;
+}
+
+/* Pill-shaped Frosted Language Selector */
+.scanner-lang-pill {
+  background: rgba(6, 22, 14, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(134, 239, 172, 0.26);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.scanner-lang-btn--active {
+  background-color: #16a34a;
+  color: #ffffff;
+  box-shadow:
+    0 0 16px rgba(22, 163, 74, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+/* Live AI Status Pill */
+.scanner-status-pill {
+  background: rgba(12, 32, 22, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  color: #dcfce7;
+  box-shadow:
+    0 10px 26px -10px rgba(0, 0, 0, 0.65),
+    0 0 18px -6px rgba(74, 222, 128, 0.32),
+    inset 0 1px 0 rgba(220, 252, 231, 0.12);
+}
+
+.scanner-status-pill--demo {
+  border-color: rgba(251, 191, 36, 0.52);
+  color: #fef3c7;
+  box-shadow:
+    0 10px 26px -10px rgba(0, 0, 0, 0.65),
+    0 0 18px -6px rgba(251, 191, 36, 0.28);
+}
+
+/* Holographic-Glass Scanner Viewfinder Card */
+.scanner-viewfinder-card {
+  background: rgba(11, 23, 20, 0.78);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  box-shadow:
+    0 26px 60px -14px rgba(0, 0, 0, 0.76),
+    0 12px 28px -8px rgba(4, 15, 10, 0.65),
+    0 0 38px -10px rgba(74, 222, 128, 0.26),
+    inset 0 1px 0 rgba(220, 252, 231, 0.16);
+}
+
+.scanner-viewfinder-grid {
+  background-image:
+    linear-gradient(to right, rgba(74, 222, 128, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 222, 128, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 20%, transparent 78%);
+}
+
+/* Top-Center Glowing Leaf Emblem Circle */
+.scanner-emblem-circle {
+  background: rgba(22, 101, 52, 0.44);
+  border: 1px solid rgba(74, 222, 128, 0.48);
+  box-shadow:
+    0 0 22px rgba(74, 222, 128, 0.36),
+    inset 0 1px 0 rgba(220, 252, 231, 0.22);
+}
+
+/* Neon-Green Framing Corner Brackets */
+.scanner-corner-brackets {
+  filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.68));
+}
+
+/* Leaf Alignment Oval & Animated Emerald AI Scan Line */
+.scanner-oval-guide {
+  border: 2.5px dashed rgba(74, 222, 128, 0.88);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(34, 197, 94, 0.09) 0%,
+    rgba(16, 185, 129, 0.03) 65%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 26px rgba(74, 222, 128, 0.2),
+    inset 0 0 28px rgba(34, 197, 94, 0.12);
+}
+
+.scanner-beam-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scanner-beam-arm {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+  animation: scanner-beam-sweep 3s ease-in-out infinite;
+}
+
+.scanner-beam-arm::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.5px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #22c55e 18%,
+    #bbf7d0 50%,
+    #22c55e 82%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 14px 2px rgba(74, 222, 128, 0.88),
+    0 0 28px 4px rgba(34, 197, 94, 0.45);
+}
+
+.scanner-beam-arm::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: -14px;
+  height: 30px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(74, 222, 128, 0.28) 50%,
+    transparent 100%
+  );
+  filter: blur(4px);
+}
+
+@keyframes scanner-beam-sweep {
+  0%,
+  100% {
+    transform: translate3d(0, 12%, 0);
+  }
+  50% {
+    transform: translate3d(0, 88%, 0);
+  }
+}
+
+/* Helper Caption Pill inside Viewfinder */
+.scanner-caption-pill {
+  background: rgba(6, 17, 13, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Elevated Action Buttons */
+.scanner-primary-btn {
+  background: linear-gradient(135deg, #166534 0%, #16a34a 52%, #22c55e 100%);
+  color: #ffffff;
+  box-shadow:
+    0 14px 32px -8px rgba(22, 163, 74, 0.68),
+    0 0 24px -4px rgba(74, 222, 128, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 180ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.scanner-primary-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 18px 36px -8px rgba(22, 163, 74, 0.78),
+    0 0 30px -2px rgba(74, 222, 128, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.scanner-primary-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.scanner-secondary-btn {
+  background: rgba(11, 27, 20, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(74, 222, 128, 0.55);
+  color: #dcfce7;
+  box-shadow:
+    0 12px 28px -10px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(220, 252, 231, 0.14);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.scanner-secondary-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(16, 42, 30, 0.86);
+  border-color: rgba(134, 239, 172, 0.88);
+  color: #ffffff;
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.72),
+    0 0 20px -4px rgba(74, 222, 128, 0.34);
+}
+
+.scanner-secondary-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Loading / Analyzing Frosted Glass Card */
+.scanner-state-card {
+  background: rgba(11, 23, 20, 0.78);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  box-shadow:
+    0 24px 56px -14px rgba(0, 0, 0, 0.72),
+    0 0 32px -10px rgba(74, 222, 128, 0.24),
+    inset 0 1px 0 rgba(220, 252, 231, 0.14);
+}
+
+/* Subtle Translucent Footer */
+.scanner-footer {
+  background: rgba(8, 22, 14, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(134, 239, 172, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner-beam-arm {
+    animation: none;
+    transform: translate3d(0, 50%, 0);
+  }
+}
