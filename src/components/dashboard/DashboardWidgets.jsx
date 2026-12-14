@@ -120,7 +120,7 @@ export function WeatherConditionsCard({ plot, language = 'en' }) {
  */
 export function FieldHealthMapPanel({
   plot,
-  scanMetrics = { hasRealScans: false, totalScans: 3, weeklyScans: 3, activeAlerts: 2 },
+  scanMetrics = { hasRealScans: false, totalScans: 0, weeklyScans: 0, activeAlerts: 0 },
   language = 'en',
   onOpenInsights,
   onOpenScanner,
@@ -178,7 +178,7 @@ export function FieldHealthMapPanel({
           <div className="text-[10px] text-[#A3E635]/90 mt-0.5 leading-snug">
             {scanMetrics.hasRealScans
               ? `+${scanMetrics.weeklyScans} ${tr.fieldMap.thisWeekSuffix}`
-              : tr.fieldMap.sampleBaseline}
+              : tr.fieldMap.noScansYet}
           </div>
         </div>
 
@@ -464,7 +464,7 @@ export function RecentLeafScansCard({
           <p className="olive-label text-[11px] leading-snug">
             {hasRealScans
               ? tr.recentScansCard.subtitleReal
-              : tr.recentScansCard.subtitleSample}
+              : tr.recentScansCard.subtitleEmpty}
           </p>
         </div>
         <button
@@ -476,9 +476,23 @@ export function RecentLeafScansCard({
         </button>
       </div>
 
-      {/* 3 Compact Clickable Scan Rows */}
-      <div className="space-y-2 my-auto">
-        {visibleScans.map((scan) => (
+      {/* Clickable Scan Rows or Clean Empty State */}
+      {visibleScans.length === 0 ? (
+        <button
+          type="button"
+          onClick={onOpenScanner}
+          className="olive-glass-inset hover:border-[#A3E635]/45 p-5 my-auto w-full text-center flex flex-col items-center justify-center gap-2.5 transition-colors group"
+        >
+          <span className="w-10 h-10 rounded-full bg-[#A3E635]/15 border border-[#A3E635]/35 text-[#A3E635] flex items-center justify-center text-lg group-hover:scale-105 transition-transform">
+            +
+          </span>
+          <span className="text-xs font-medium text-[#D1DBD1] leading-relaxed">
+            {tr.recentScansCard.emptyPrompt}
+          </span>
+        </button>
+      ) : (
+        <div className="space-y-2 my-auto">
+          {visibleScans.map((scan) => (
           <button
             key={scan.id}
             type="button"
@@ -514,8 +528,9 @@ export function RecentLeafScansCard({
               {scan.confidence}%
             </span>
           </button>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -563,7 +578,20 @@ export function RecentScansGlassList({
         </button>
       </div>
 
-      {scans.length === 0 ? (
+      {localizedScans.length === 0 ? (
+        <div className="olive-glass-inset p-6 text-center space-y-3">
+          <p className="text-xs text-[#D1DBD1] leading-relaxed">
+            {tr.recentScans.emptyPrompt}
+          </p>
+          <button
+            type="button"
+            onClick={onOpenScanner}
+            className="olive-lime-cta px-4 py-1.5 rounded-full text-xs font-bold"
+          >
+            {tr.hero.scanLeaf}
+          </button>
+        </div>
+      ) : scans.length === 0 ? (
         <div className="py-8 text-center text-xs text-[#A8B5A8]">
           {tr.recentScans.noMatch} &ldquo;{filterQuery}&rdquo;.
         </div>

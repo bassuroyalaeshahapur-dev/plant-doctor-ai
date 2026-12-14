@@ -9,14 +9,27 @@ import {
 } from '../utils/liveLocationWeather';
 import './DashboardPage.css';
 import { initModel } from '../utils/tfliteRunner';
-import { getSavedScans, getScanSummaryMetrics } from '../utils/scanHistory';
+import {
+  getSavedScans,
+  getScanSummaryMetrics,
+  getUserHealthScoreMetrics,
+  getUserTasks,
+  saveUserTasks,
+  getStarterTasks,
+} from '../utils/scanHistory';
+import {
+  normalizeUserKey,
+  setActiveUserKey,
+  clearActiveUserSession,
+  getUserScansStorageKey,
+  getUserTasksStorageKey,
+} from '../utils/userSession';
 import {
   SUPPORTED_LANGUAGES,
   getTranslations,
 } from '../i18n/translations';
 import {
   FIELD_PLOTS,
-  INITIAL_CARE_SCHEDULE,
   INITIAL_NOTIFICATIONS,
 } from '../data/dashboardMockData';
 import {
@@ -58,11 +71,14 @@ const ZOOM_LEVELS = [
  */
 export default function DashboardPage({
   user,
+  userKey,
   language = 'en',
   onLanguageChange,
   onOpenScanner,
   onLogout,
 }) {
+  const resolvedUserKey = userKey || normalizeUserKey(user);
+
   const [activeTab, setActiveTab] = useState('dashboard');
   const [activePlotIdx, setActivePlotIdx] = useState(0);
   const [activeCam, setActiveCam] = useState('Cam 1');
@@ -72,8 +88,8 @@ export default function DashboardPage({
   const [showNotifications, setShowNotifications] = useState(false);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [unreadAlerts, setUnreadAlerts] = useState(true);
-  const [tasks, setTasks] = useState(INITIAL_CARE_SCHEDULE);
-  const [savedScans, setSavedScans] = useState(() => getSavedScans());
+  const [tasks, setTasks] = useState(() => getUserTasks(resolvedUserKey));
+  const [savedScans, setSavedScans] = useState(() => getSavedScans(resolvedUserKey));
   const [modelStatus, setModelStatus] = useState({ checking: true, ready: false });
   const [selectedReport, setSelectedReport] = useState(null);
   const [selectedTip, setSelectedTip] = useState(null);
@@ -191,17 +207,40 @@ export default function DashboardPage({
     { id: 'pest', label: tr.tabs.pest },
   ];
 
-  // Refresh saved scans when dashboard mounts or regains focus
+  // Keep in-memory session synced and reload isolated user scans & tasks whenever active account changes
   useEffect(() => {
-    const syncScans = () => setSavedScans(getSavedScans());
-    syncScans();
-    window.addEventListener('focus', syncScans);
-    window.addEventListener('storage', syncScans);
-    return () => {
-      window.removeEventListener('focus', syncScans);
-      window.removeEventListener('storage', syncScans);
+    setActiveUserKey(resolvedUserKey);
+    setSavedScans(getSavedScans(resolvedUserKey));
+    setTasks(getUserTasks(resolvedUserKey));
+    setSelectedReport(null);
+    setSelectedTip(null);
+    setSearchQuery('');
+    setShowNotifications(false);
+    setShowProfileMenu(false);
+    setActiveTab('dashboard');
+  }, [resolvedUserKey]);
+
+  // Refresh saved scans & tasks for active user when dashboard regains focus or storage changes
+  useEffect(() => {
+    const scansKey = getUserScansStorageKey(resolvedUserKey);
+    const tasksKey = getUserTasksStorageKey(resolvedUserKey);
+
+    const syncUserData = (event) => {
+      if (event?.type === 'storage' && event.key && event.key !== scansKey && event.key !== tasksKey) {
+        return;
+      }
+      setSavedScans(getSavedScans(resolvedUserKey));
+      setTasks(getUserTasks(resolvedUserKey));
     };
-  }, []);
+
+    syncUserData();
+    window.addEventListener('focus', syncUserData);
+    window.addEventListener('storage', syncUserData);
+    return () => {
+      window.removeEventListener('focus', syncUserData);
+      window.removeEventListener('storage', syncUserData);
+    };
+  }, [resolvedUserKey]);
 
   // Warm up on-device TFLite model while dashboard loads
   useEffect(() => {
@@ -281,6 +320,7 @@ export default function DashboardPage({
     };
   }
   const scanMetrics = getScanSummaryMetrics(savedScans);
+  const healthScoreMetrics = getUserHealthScoreMetrics(savedScans, language);
 
   const displayName =
     user?.identifier && user.identifier !== 'Guest'
@@ -305,9 +345,23 @@ export default function DashboardPage({
   const camShift = activeCam === 'Cam 1' ? '0px, 0px' : activeCam === 'Cam 2' ? '-12px, 6px' : '12px, -6px';
 
   const handleToggleTask = (id) => {
-    setTasks((prev) =>
-      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
-    );
+    setTasks((prev) => {
+      const next = prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+      saveUserTasks(next, resolvedUserKey);
+      return next;
+    });
+  };
+
+  const handleSignOutClick = () => {
+    setShowProfileMenu(false);
+    setShowNotifications(false);
+    setSelectedReport(null);
+    setSelectedTip(null);
+    setSearchQuery('');
+    setSavedScans([]);
+    setTasks(getStarterTasks());
+    clearActiveUserSession();
+    onLogout?.();
   };
 
   return (
@@ -540,7 +594,7 @@ export default function DashboardPage({
                     {onLogout && (
                       <button
                         type="button"
-                        onClick={onLogout}
+                        onClick={handleSignOutClick}
                         className="w-full py-1.5 rounded-lg text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 transition-colors"
                       >
                         {tr.nav.signOut}
@@ -659,9 +713,10 @@ export default function DashboardPage({
 
                 {/* 5. Left Column Glass Cards */}
                 <ResilienceGaugeCard
-                  score={plot.resilienceScore}
-                  status={plot.resilienceStatus}
-                  trendText={plot.trendMetric}
+                  score={healthScoreMetrics.score}
+                  displayScore={healthScoreMetrics.displayScore}
+                  status={healthScoreMetrics.statusText}
+                  trendText={healthScoreMetrics.trendText}
                   language={language}
                   onOpenReport={() => setActiveTab('report')}
                 />
@@ -709,9 +764,11 @@ export default function DashboardPage({
               </div>
               <div className="lg:col-span-4">
                 <CropDiseaseBreakdownCard
+                  savedScans={savedScans}
                   filterQuery={searchQuery}
                   language={language}
                   onOpenPestDisease={() => setActiveTab('pest')}
+                  onOpenScanner={() => onOpenScanner('camera')}
                 />
               </div>
               <div className="lg:col-span-3">
@@ -761,10 +818,10 @@ export default function DashboardPage({
             />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               <div className="lg:col-span-5">
-                <HealthDistributionChart language={language} />
+                <HealthDistributionChart savedScans={savedScans} language={language} />
               </div>
               <div className="lg:col-span-7">
-                <ScanTrendChart language={language} />
+                <ScanTrendChart savedScans={savedScans} language={language} />
               </div>
             </div>
           </main>
@@ -773,9 +830,11 @@ export default function DashboardPage({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
               <div className="lg:col-span-5">
                 <CropDiseaseBreakdownCard
+                  savedScans={savedScans}
                   filterQuery={searchQuery}
                   language={language}
                   onOpenPestDisease={() => onOpenScanner('camera')}
+                  onOpenScanner={() => onOpenScanner('camera')}
                 />
               </div>
               <div className="lg:col-span-7">

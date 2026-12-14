@@ -19,6 +19,7 @@ import {
 import { getCachedLocationData } from './utils/liveLocationWeather';
 import { stop as stopSpeech } from './utils/voiceReader';
 import { saveScanRecord } from './utils/scanHistory';
+import { getActiveUserKey } from './utils/userSession';
 import { getStoredLanguage, storeLanguage } from './i18n/translations';
 import './components/ScannerPage.css';
 
@@ -29,10 +30,12 @@ import remedies from './data/remedies.json';
  * Main App — Plant Doctor AI (Hybrid Multimodal Vision + Offline 38-Class Edge AI)
  */
 export default function App({
+  userKey,
   language: controlledLanguage,
   onLanguageChange,
   onBackToDashboard,
 }) {
+  const activeUserKey = userKey || getActiveUserKey();
   const [internalLanguage, setInternalLanguage] = useState(() => getStoredLanguage());
   const language = controlledLanguage || internalLanguage;
 
@@ -281,7 +284,7 @@ export default function App({
               isDemoResult: false,
             };
 
-            saveScanRecord(geminiDiagnosis);
+            saveScanRecord(geminiDiagnosis, activeUserKey);
             setDiagnosis(geminiDiagnosis);
             return;
           }
@@ -337,7 +340,7 @@ export default function App({
           isDemoResult: prediction.isDemoResult,
         };
 
-        saveScanRecord(localDiagnosis);
+        saveScanRecord(localDiagnosis, activeUserKey);
         setDiagnosis(localDiagnosis);
       } catch (err) {
         if (!mountedRef.current || captureSeqRef.current !== reqId) return;
@@ -359,6 +362,7 @@ export default function App({
     },
     [
       activeDistrict,
+      activeUserKey,
       language,
       selectedCrop,
       selectedPart,

@@ -1,21 +1,20 @@
 import React, { useState } from 'react';
-import {
-  HEALTH_DISTRIBUTION,
-  SCAN_TREND_7D,
-  SCAN_TREND_30D,
-  TOP_DISEASES,
-  MONITORED_CROPS,
-} from '../../data/dashboardMockData';
 import { getTranslations } from '../../i18n/translations';
+import {
+  getUserDiseaseBreakdown,
+  getUserHealthDistribution,
+  getUserScanTrend,
+} from '../../utils/scanHistory';
 
 /**
  * Left Column Card #1: Semi-Circular Radial Plant Health / Resilience Gauge
  * Transitions smoothly from vibrant lime-green (#A3E635 / #84CC16) to soft cream (#FEF9C3).
  */
 export function ResilienceGaugeCard({
-  score = 86,
-  status = 'Healthy',
-  trendText = '+4.2% resilience vs last week',
+  score = 0,
+  displayScore = '--',
+  status = '',
+  trendText = '',
   language = 'en',
   onOpenReport,
 }) {
@@ -86,10 +85,10 @@ export function ResilienceGaugeCard({
         {/* Center Score + Status */}
         <div className="absolute inset-x-0 bottom-2 text-center pointer-events-none">
           <div className="text-3xl font-extrabold text-white leading-none">
-            {clampedScore}%
+            {displayScore || `${clampedScore}%`}
           </div>
           <div className="text-xs font-semibold text-[#A3E635] mt-1">
-            {tr.healthScore.good} • {status}
+            {status || tr.healthScore.noScansYet}
           </div>
         </div>
       </div>
@@ -114,50 +113,24 @@ export function ResilienceGaugeCard({
  * Slim colored progress bars (lime, soft yellow, emerald, coral-red) + right-aligned metrics.
  */
 export function CropDiseaseBreakdownCard({
+  savedScans = [],
   filterQuery = '',
   language = 'en',
   onOpenPestDisease,
+  onOpenScanner,
 }) {
   const [mode, setMode] = useState('diseases'); // 'diseases' | 'crops'
   const tr = getTranslations(language);
   const query = filterQuery.trim().toLowerCase();
 
-  const items =
-    mode === 'diseases'
-      ? TOP_DISEASES.map((d) => ({
-          ...d,
-          localizedName: tr.diseasesData[d.id] || d.name,
-        }))
-          .filter(
-            (d) =>
-              !query ||
-              d.name.toLowerCase().includes(query) ||
-              d.localizedName.toLowerCase().includes(query)
-          )
-          .map((d) => ({
-            id: d.id,
-            label: d.localizedName,
-            percent: d.percentOfAlerts,
-            rightValue: `${d.detections} • ${d.avgConfidence}%`,
-            color: d.barColor,
-          }))
-      : MONITORED_CROPS.map((c) => ({
-          ...c,
-          localizedName: tr.cropsData[c.id]?.name || c.name,
-        }))
-          .filter(
-            (c) =>
-              !query ||
-              c.name.toLowerCase().includes(query) ||
-              c.localizedName.toLowerCase().includes(query)
-          )
-          .map((c) => ({
-            id: c.id,
-            label: c.localizedName,
-            percent: c.healthPercent,
-            rightValue: `${c.healthPercent}%`,
-            color: c.barColor,
-          }));
+  const { hasRealScans, diseaseItems, cropItems } = getUserDiseaseBreakdown(
+    savedScans,
+    language
+  );
+  const rawItems = mode === 'diseases' ? diseaseItems : cropItems;
+  const items = query
+    ? rawItems.filter((item) => item.label.toLowerCase().includes(query))
+    : rawItems;
 
   return (
     <section className="olive-glass olive-glass-hover p-4 sm:p-5 flex flex-col justify-between h-full">
@@ -192,7 +165,20 @@ export function CropDiseaseBreakdownCard({
         </div>
       </div>
 
-      {items.length === 0 ? (
+      {!hasRealScans ? (
+        <div className="olive-glass-inset p-4 my-auto text-center space-y-2.5">
+          <p className="text-xs text-[#A8B5A8] leading-relaxed">{tr.breakdown.emptyPrompt}</p>
+          {(onOpenScanner || onOpenPestDisease) && (
+            <button
+              type="button"
+              onClick={onOpenScanner || onOpenPestDisease}
+              className="olive-lime-cta px-3.5 py-1.5 rounded-full text-[11px] font-bold"
+            >
+              {tr.hero.scanLeaf}
+            </button>
+          )}
+        </div>
+      ) : items.length === 0 ? (
         <div className="py-6 text-center text-xs text-[#A8B5A8]">
           {tr.breakdown.noMatch} &ldquo;{filterQuery}&rdquo;.
         </div>
@@ -230,29 +216,14 @@ export function CropDiseaseBreakdownCard({
 /**
  * Interactive Dark-Olive Donut Chart (used inside Crop Report tab view).
  */
-export function HealthDistributionChart({ language = 'en' }) {
+export function HealthDistributionChart({ savedScans = [], language = 'en' }) {
   const [hoveredId, setHoveredId] = useState(null);
   const tr = getTranslations(language);
   const radius = 56;
   const circumference = 2 * Math.PI * radius;
   let cumulativePercent = 0;
 
-  // Deduplicate by id while preserving the latest theme-tuned slice colors
-  const slices = Array.from(
-    HEALTH_DISTRIBUTION.reduce((acc, item) => {
-      acc.set(item.id, item);
-      return acc;
-    }, new Map()).values()
-  ).map((slice) => ({
-    ...slice,
-    label:
-      slice.id === 'healthy'
-        ? tr.charts.healthy
-        : slice.id === 'mild'
-        ? tr.charts.mildStress
-        : tr.charts.diseased,
-  }));
-
+  const { total, slices } = getUserHealthDistribution(savedScans, language);
   const activeSlice = slices.find((s) => s.id === hoveredId) || slices[0];
 
   return (
@@ -263,7 +234,7 @@ export function HealthDistributionChart({ language = 'en' }) {
             {tr.charts.distTitle}
           </h3>
           <p className="olive-label text-xs mt-0.5">
-            {tr.charts.distSubtitle}
+            {total} {tr.charts.scansUnit}
           </p>
         </div>
         <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 whitespace-nowrap">
@@ -360,12 +331,12 @@ export function HealthDistributionChart({ language = 'en' }) {
 /**
  * Interactive 7-day / 30-day Scans vs. Detected Infections chart (Crop Report view).
  */
-export function ScanTrendChart({ language = 'en' }) {
+export function ScanTrendChart({ savedScans = [], language = 'en' }) {
   const [range, setRange] = useState('7d');
   const [activeIdx, setActiveIdx] = useState(null);
   const tr = getTranslations(language);
-  const series = range === '7d' ? SCAN_TREND_7D : SCAN_TREND_30D;
-  const roundedMax = Math.ceil(Math.max(...series.map((d) => d.total), 10) / 10) * 10;
+  const series = getUserScanTrend(savedScans, range);
+  const roundedMax = Math.max(5, Math.ceil(Math.max(...series.map((d) => d.total), 1) / 5) * 5);
 
   return (
     <div className="olive-glass p-5 flex flex-col justify-between h-full">
@@ -408,14 +379,16 @@ export function ScanTrendChart({ language = 'en' }) {
           style={{ gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))` }}
         >
           {series.map((point, idx) => {
-            const totalHeight = Math.max(14, Math.round((point.total / roundedMax) * 100));
-            const infectedHeight = Math.max(8, Math.round((point.infected / roundedMax) * 100));
+            const totalHeight =
+              point.total === 0 ? 4 : Math.max(14, Math.round((point.total / roundedMax) * 100));
+            const infectedHeight =
+              point.infected === 0 ? 4 : Math.max(8, Math.round((point.infected / roundedMax) * 100));
             const isHovered = activeIdx === idx;
             const localizedLabel = tr.charts.dayLabels[point.label] || point.label;
 
             return (
               <div
-                key={point.label}
+                key={`${point.label}-${idx}`}
                 onMouseEnter={() => setActiveIdx(idx)}
                 onMouseLeave={() => setActiveIdx(null)}
                 onClick={() => setActiveIdx(idx === activeIdx ? null : idx)}
@@ -435,11 +408,17 @@ export function ScanTrendChart({ language = 'en' }) {
                 <div className="w-full max-w-[32px] h-full flex items-end justify-center gap-1 pb-0.5">
                   <div
                     className="w-1/2 rounded-t-md bg-[#A3E635] transition-all duration-300"
-                    style={{ height: `${totalHeight}%`, opacity: isHovered ? 1 : 0.85 }}
+                    style={{
+                      height: `${totalHeight}%`,
+                      opacity: point.total === 0 ? 0.2 : isHovered ? 1 : 0.85,
+                    }}
                   />
                   <div
                     className="w-1/2 rounded-t-md bg-rose-400 transition-all duration-300"
-                    style={{ height: `${infectedHeight}%`, opacity: isHovered ? 1 : 0.85 }}
+                    style={{
+                      height: `${infectedHeight}%`,
+                      opacity: point.infected === 0 ? 0.15 : isHovered ? 1 : 0.85,
+                    }}
                   />
                 </div>
               </div>
